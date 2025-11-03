@@ -1,0 +1,74 @@
+[
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_song_list.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_song_list.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_save_song.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_save_song.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_song_file.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_song_file.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/activity_song.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/activity_song.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_home.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_look.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_look.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_video.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_video.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_locker.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_locker.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/item_save_song.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/item_save_song.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_album.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_album.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_detail.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_detail.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/activity_main.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/activity_main.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/item_list_song.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/item_list_song.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_save_album.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_save_album.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/item_home_today_music.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/item_home_today_music.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_search.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_search.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/fragment_banner.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/fragment_banner.xml"
+    },
+    {
+        "merged": "dduw.com.mobile.week6_gini.app-mergeDebugResources-40:/layout/item_save_album.xml",
+        "source": "dduw.com.mobile.week6_gini.app-main-43:/layout/item_save_album.xml"
+    }
+]
