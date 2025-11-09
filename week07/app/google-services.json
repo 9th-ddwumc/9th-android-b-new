@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "220941741664",
+    "project_id": "umc9thflo",
+    "storage_bucket": "umc9thflo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:220941741664:android:8d1ac44304a8e7634c9d05",
+        "android_client_info": {
+          "package_name": "com.example.androidA"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvfZyS9yZsqnud005fTljN-dQarqOj_YA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

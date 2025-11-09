@@ -1,0 +1,52 @@
+package com.example.androidA
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.androidA.databinding.FragmentSaveAlbumBinding
+import kotlinx.coroutines.*
+
+class SaveAlbumFragment : Fragment() {
+    lateinit var binding: FragmentSaveAlbumBinding
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding = FragmentSaveAlbumBinding.inflate(inflater,container,false)
+
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val db = SongDatabase.getInstance(requireContext())
+        if (db != null) {
+            val albumDao = db.albumDao()
+
+            CoroutineScope(Dispatchers.IO).launch {
+
+                val saveAlbumList = albumDao.getAlbums()
+
+                withContext(Dispatchers.Main) {
+                    val saveAlbumDatas = ArrayList(saveAlbumList)
+                    val saveAlbumRVAdapter = SaveAlbumRVAdapter(saveAlbumDatas)
+                    binding.saveAlbumRv.adapter = saveAlbumRVAdapter
+                    binding.saveAlbumRv.layoutManager = LinearLayoutManager(context,
+                        LinearLayoutManager.VERTICAL, false)
+
+                    saveAlbumRVAdapter.setMyItemClickListener(object: SaveAlbumRVAdapter.MyItemClickListener {
+                        override fun onRemoveSaveAlbum(position: Int) {
+                            saveAlbumRVAdapter.removeAlbum(position)
+                        }
+                    })
+                }
+            }
+        }
+    }
+}
