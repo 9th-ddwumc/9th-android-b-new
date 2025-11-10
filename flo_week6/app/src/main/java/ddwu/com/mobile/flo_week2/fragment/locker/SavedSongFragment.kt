@@ -1,32 +1,44 @@
 package ddwu.com.mobile.flo_week2.fragment.locker
 
 import android.os.Bundle
+import android.provider.ContactsContract
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
 import ddwu.com.mobile.flo_week2.R
 import ddwu.com.mobile.flo_week2.adapter.SavedSongAdapter
+import ddwu.com.mobile.flo_week2.data.Entity.Song
 import ddwu.com.mobile.flo_week2.data.SavedSongDao
 import ddwu.com.mobile.flo_week2.data.SavedSongDto
+import ddwu.com.mobile.flo_week2.data.database.SongDatabase
 import ddwu.com.mobile.flo_week2.databinding.FragmentSavedSongBinding
-
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class SavedSongFragment : Fragment() {
-    private var param1: String? = null
-    private var param2: String? = null
-
     lateinit var binding : FragmentSavedSongBinding
+    //private lateinit var songDatabase: SongDatabase
+    private lateinit var savedSongAdapter: SavedSongAdapter
+
+    //Firebase
+    private lateinit var database: FirebaseDatabase
+    private lateinit var userRef: DatabaseReference
+    private lateinit var songListRef: DatabaseReference
+
+    private lateinit var uid: String
+    private var savedSongsListener: com.google.firebase.database.ValueEventListener? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
         }
     }
 
@@ -36,25 +48,61 @@ class SavedSongFragment : Fragment() {
     ): View? {
         binding = FragmentSavedSongBinding.inflate(inflater, container, false)
 
-        // SavedSong RecyclerView 설정
-        val savedSongs = SavedSongDao().savedSongs
-        val adapter = SavedSongAdapter(savedSongs)
+        //songDatabase = SongDatabase.getDatabase(requireContext())
 
-        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+        database = FirebaseDatabase.getInstance()
+        uid = "riKIA0JW6tXsLTC05pUgXzpX9NU2"
+        userRef = database.getReference("users").child(uid)
+        songListRef = database.getReference("users").child(uid).child("songList")
 
-        binding.savedSongRecyclerView.layoutManager = layoutManager
-        binding.savedSongRecyclerView.adapter = adapter
+        savedSongAdapter = SavedSongAdapter(ArrayList())
+        binding.savedSongRecyclerView.adapter = savedSongAdapter
+        binding.savedSongRecyclerView.layoutManager = LinearLayoutManager(context)
 
-        adapter.setOnPlayButtonClickListener(object : SavedSongAdapter.onPlayButtonClickListener {
-            override fun onPlayButtonClick(position: Int) {
-                savedSongs.forEachIndexed { index, song ->
-                    song.isPlaying = (index == position && !song.isPlaying)
+        val query = songListRef.orderByChild("like").equalTo(true)
+
+        savedSongsListener = object : com.google.firebase.database.ValueEventListener {
+            override fun onDataChange(dataSnapshot: com.google.firebase.database.DataSnapshot) {
+                val likedSongs = ArrayList<Song>()
+                for (songSnapshot in dataSnapshot.children) {
+                    val song = songSnapshot.getValue(Song::class.java)
+                    if (song != null) {
+                        likedSongs.add(song)
+                    }
                 }
-                adapter.notifyDataSetChanged()
+                (binding.savedSongRecyclerView.adapter as SavedSongAdapter).updateSongs(likedSongs)
             }
-        })
+
+            override fun onCancelled(databaseError: com.google.firebase.database.DatabaseError) {
+                Toast.makeText(context, "데이터를 불러오는 데 실패했습니다.", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+        query.addValueEventListener(savedSongsListener!!)
+
         return binding.root
     }
+    override fun onStart() {
+        super.onStart()
+        //initSavedSongRecyclerView()
+    }
+
+
+
+    /*
+private fun initSavedSongRecyclerView() {
+    CoroutineScope(Dispatchers.IO).launch {
+        val likedSongs = songDatabase.songDao().getLikedSongs(true)
+        withContext(Dispatchers.Main) {
+            savedSongAdapter.updateSongs(likedSongs as ArrayList<Song>)
+        }
+    }
+
+
+}
+
+     */
+
 
     companion object {
         /**
@@ -70,8 +118,6 @@ class SavedSongFragment : Fragment() {
         fun newInstance(param1: String, param2: String) =
             SavedSongFragment().apply {
                 arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
                 }
             }
     }

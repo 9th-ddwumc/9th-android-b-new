@@ -1,15 +1,12 @@
 package ddwu.com.mobile.flo_week2.adapter
 
-import android.content.Intent
-import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import ddwu.com.mobile.flo_week2.R
-import ddwu.com.mobile.flo_week2.data.AlbumDto
+import ddwu.com.mobile.flo_week2.data.Entity.Song
 import ddwu.com.mobile.flo_week2.databinding.ListAlbumBinding
 
-class AlbumAdapter (val albums: ArrayList<AlbumDto>) : RecyclerView.Adapter<AlbumAdapter.AlbumViewHolder>() {
+class AlbumAdapter (val albums: ArrayList<Song>) : RecyclerView.Adapter<AlbumAdapter.AlbumViewHolder>() {
     override fun getItemCount(): Int = albums.size
 
     override fun onCreateViewHolder(
@@ -24,17 +21,20 @@ class AlbumAdapter (val albums: ArrayList<AlbumDto>) : RecyclerView.Adapter<Albu
         holder: AlbumViewHolder,
         position: Int
     ) {
-        holder.albumBinding.todayAlbumImage1.setImageResource(albums[position].coverImg?: R.drawable.img_album_exp)
+        val resId = holder.itemView.resources.getIdentifier(
+            albums[position].coverImg, "drawable", holder.itemView.context.packageName
+        )
+        holder.albumBinding.todayAlbumImage1.setImageResource(resId)
         holder.albumBinding.todayReleaseSongTitle.text = albums[position].title
         holder.albumBinding.todayReleaseSongSinger.text = albums[position].singer
     }
 
     interface OnItemClickListener {
-        fun onItemClick(album: AlbumDto)
+        fun onItemClick(album: Song)
     }
 
     interface OnPlayButtonClickListener {
-        fun onPlayButtonClick(album: AlbumDto)
+        fun onPlayButtonClick(album: Song)
     }
 
     lateinit var itemClickListener: OnItemClickListener

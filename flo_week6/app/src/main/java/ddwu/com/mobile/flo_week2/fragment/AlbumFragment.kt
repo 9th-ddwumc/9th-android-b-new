@@ -37,9 +37,13 @@ class AlbumFragment : Fragment() {
 
         val currentAlbum = arguments?.getSerializable("album") as? AlbumDto
 
-        albumBinding.albumTitleTv.text = currentAlbum?.title
-        albumBinding.albumSingerTv.text = currentAlbum?.singer
-        albumBinding.coverImgIv.setImageResource(currentAlbum?.coverImg!!)
+        if (currentAlbum != null) {
+            albumBinding.albumTitleTv.text = currentAlbum.title
+            albumBinding.albumSingerTv.text = currentAlbum.singer
+            albumBinding.coverImgIv.setImageResource(currentAlbum.coverImg!!)
+        } else {
+            Log.e("AlbumFragment", "currentAlbum is null! arguments=$arguments")
+        }
         albumBinding.btnAlbumQuit.setOnClickListener {
             requireActivity().supportFragmentManager.popBackStack()
         }

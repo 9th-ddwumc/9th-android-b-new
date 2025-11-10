@@ -5,10 +5,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import ddwu.com.mobile.flo_week2.R
+import ddwu.com.mobile.flo_week2.data.Entity.Song
 import ddwu.com.mobile.flo_week2.data.SavedSongDto
 import ddwu.com.mobile.flo_week2.databinding.ListSavedSongBinding
 
-class SavedSongAdapter(val savedSongs: ArrayList<SavedSongDto>) :
+class SavedSongAdapter(val savedSongs: ArrayList<Song>) :
     RecyclerView.Adapter<SavedSongAdapter.SavedSongViewHolder>() {
 
     override fun getItemCount(): Int = savedSongs.size
@@ -25,13 +26,12 @@ class SavedSongAdapter(val savedSongs: ArrayList<SavedSongDto>) :
         holder: SavedSongViewHolder,
         position: Int
     ) {
-        holder.savedSongBinding.songMusicTitleTv.text = savedSongs[position].title
-        holder.savedSongBinding.songSingerNameTv.text = savedSongs[position].singer
-        holder.savedSongBinding.songIv.setImageResource(savedSongs[position].coverImg)
-        holder.savedSongBinding.releaseDtTv.text = savedSongs[position].releaseDt
-        holder.savedSongBinding.typeTv.text = savedSongs[position].albumType
-        holder.savedSongBinding.categoryTv.text = savedSongs[position].category
+        val song = savedSongs[position]
 
+        holder.savedSongBinding.songMusicTitleTv.text = song.title
+        holder.savedSongBinding.songSingerNameTv.text = song.singer
+        val resId = holder.itemView.resources.getIdentifier(song.coverImg, "drawable", holder.itemView.context.packageName)
+        holder.savedSongBinding.songIv.setImageResource(resId)
         if (savedSongs[position].isPlaying) {
             holder.savedSongBinding.songPlayIv.visibility = View.GONE
             holder.savedSongBinding.songPauseIv.visibility = View.VISIBLE
@@ -49,6 +49,11 @@ class SavedSongAdapter(val savedSongs: ArrayList<SavedSongDto>) :
 
     }
 
+    fun updateSongs(newSongs: List<Song>) {
+        this.savedSongs.clear()
+        this.savedSongs.addAll(newSongs)
+        notifyDataSetChanged()
+    }
     interface onPlayButtonClickListener {
         fun onPlayButtonClick(position: Int)
     }
@@ -64,9 +69,8 @@ class SavedSongAdapter(val savedSongs: ArrayList<SavedSongDto>) :
                 savedSongBinding.songMoreIv.setOnClickListener {
                     val position = bindingAdapterPosition
                     if (position != RecyclerView.NO_POSITION) {
-                        savedSongs.removeAt(position)
+                        val removedSong = savedSongs.removeAt(position)
                         notifyItemRemoved(position)
-                        notifyItemRangeChanged(position, savedSongs.size - position)
                     }
                 }
             }
