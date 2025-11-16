@@ -7,24 +7,22 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.firebase.Firebase
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.ValueEventListener
+import com.google.firebase.database.database
 import ddwu.com.mobile.flo_week2.R
 import ddwu.com.mobile.flo_week2.adapter.TrackAdapter
 import ddwu.com.mobile.flo_week2.data.TrackDao
+import ddwu.com.mobile.flo_week2.data.TrackDto
 import ddwu.com.mobile.flo_week2.databinding.FragmentSongBinding
-
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
 class SongFragment : Fragment() {
     lateinit var binding: FragmentSongBinding
-    private var param1: String? = null
-    private var param2: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
         }
     }
 
@@ -33,6 +31,40 @@ class SongFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         binding = FragmentSongBinding.inflate(inflater, container, false)
+
+        val albumKey = arguments?.getString("album_key")
+
+        if(albumKey == null){
+            Log.e("SongFragment", "albumKey가 null입니다.")
+            return binding.root
+        }
+
+        // Track RecyclerView 설정
+        val songsRef = Firebase.database.getReference("albums").child(albumKey).child("tracks")
+
+        songsRef.addValueEventListener(object: ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val tracks = ArrayList<TrackDto>()
+                for (songSnapshot in snapshot.children) {
+                    songSnapshot.getValue(TrackDto::class.java)?.let {
+                        tracks.add(it)
+                    }
+                }
+
+                if(isAdded){
+                    val adapter = TrackAdapter(tracks)
+                    val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+
+                    binding.trackRecyclerView.layoutManager = layoutManager
+                    binding.trackRecyclerView.adapter = adapter
+                }
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                Log.w("SongFragment", "loadSongs:onCancelled", error.toException())
+            }
+        })
+
         binding.songMixoffTg.setOnClickListener {
             setMixStatus(true)
         }
@@ -40,16 +72,6 @@ class SongFragment : Fragment() {
         binding.songMixonTg.setOnClickListener {
             setMixStatus(false)
         }
-
-        // Track RecyclerView 설정
-        val tracks = TrackDao().tracks
-        val adapter = TrackAdapter(tracks)
-
-        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-
-        binding.trackRecyclerView.layoutManager = layoutManager
-        binding.trackRecyclerView.adapter = adapter
-
         return binding.root
     }
 
@@ -78,8 +100,6 @@ class SongFragment : Fragment() {
         fun newInstance(param1: String, param2: String) =
             SongFragment().apply {
                 arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
                 }
             }
     }

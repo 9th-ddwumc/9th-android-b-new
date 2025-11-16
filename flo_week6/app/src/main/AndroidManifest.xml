@@ -12,21 +12,27 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Flo_week2">
         <activity
-            android:name=".SplashActivity"
+            android:name=".activity.LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.SignUpActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.SplashActivity"
             android:exported="true"
             android:theme="@style/Theme.Flo_week2">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
         <activity
-            android:name=".SongActivity"
+            android:name=".activity.SongActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
-            android:exported="true">
-        </activity>
+            android:name=".activity.MainActivity"
+            android:exported="true" />
     </application>
 
 </manifest>

@@ -1,11 +1,13 @@
 package ddwu.com.mobile.flo_week2.fragment
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.google.android.material.tabs.TabLayoutMediator
+import ddwu.com.mobile.flo_week2.activity.LoginActivity
 import ddwu.com.mobile.flo_week2.adapter.LockerVPAdapter
 import ddwu.com.mobile.flo_week2.adapter.SavedSongAdapter
 import ddwu.com.mobile.flo_week2.databinding.FragmentLockerBinding
@@ -30,6 +32,11 @@ class LockerFragment : Fragment() {
         TabLayoutMediator(binding.lockerContentTb, binding.lockerVp) { tab, position ->
             tab.text = information[position]
         }.attach()
+
+        binding.btnLogin.setOnClickListener {
+            val intent = Intent(requireActivity(), LoginActivity::class.java)
+            startActivity(intent)
+        }
 
         return binding.root
     }

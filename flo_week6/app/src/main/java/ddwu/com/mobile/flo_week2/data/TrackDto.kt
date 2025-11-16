@@ -6,4 +6,6 @@ class TrackDto(
     var id: String?,
     var title: String?,
     var singer: String?,
-) : Serializable
+) : Serializable{
+    constructor() : this(null, null, null)
+}

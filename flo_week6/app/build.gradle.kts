@@ -72,14 +72,15 @@ dependencies {
     // splash
     implementation("androidx.core:core-splashscreen:1.0.1")
 
-
-    // Room
-    val room_version = "2.7.2"
-    implementation("androidx.room:room-runtime:$room_version")
-    ksp("androidx.room:room-compiler:$room_version")
-
-     
-
     // Gson
     implementation("com.google.code.gson:gson:2.10.1")
+
+    // Firebase
+    implementation(platform("com.google.firebase:firebase-bom:33.1.2"))
+    implementation("com.google.firebase:firebase-appcheck-playintegrity")
+    implementation("com.google.firebase:firebase-database-ktx")
+    implementation("com.google.firebase:firebase-auth-ktx")
+    implementation("com.google.firebase:firebase-appcheck-debug:17.1.2")
+
+    implementation("com.google.android.material:material:1.12.0")
 }

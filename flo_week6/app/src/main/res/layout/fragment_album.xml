@@ -94,10 +94,10 @@
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/album_content_tb"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="@id/coverImgIv"
-        app:layout_constraintStart_toStartOf="@id/coverImgIv"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/coverImgIv"
         app:tabIndicatorColor="#3f3fff"
         app:tabIndicatorFullWidth="false"
@@ -106,11 +106,12 @@
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/album_vp"
-        android:layout_width="match_parent"
-        android:layout_height="250dp"
-        app:layout_constraintEnd_toEndOf="@+id/coverImgIv"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.672"
-        app:layout_constraintStart_toStartOf="@id/coverImgIv"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/album_content_tb" />
 
 

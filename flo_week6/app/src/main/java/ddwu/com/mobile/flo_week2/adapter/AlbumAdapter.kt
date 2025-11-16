@@ -3,10 +3,11 @@ package ddwu.com.mobile.flo_week2.adapter
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import ddwu.com.mobile.flo_week2.data.Entity.Album
 import ddwu.com.mobile.flo_week2.data.Entity.Song
 import ddwu.com.mobile.flo_week2.databinding.ListAlbumBinding
 
-class AlbumAdapter (val albums: ArrayList<Song>) : RecyclerView.Adapter<AlbumAdapter.AlbumViewHolder>() {
+class AlbumAdapter (val albums: ArrayList<Album>) : RecyclerView.Adapter<AlbumAdapter.AlbumViewHolder>() {
     override fun getItemCount(): Int = albums.size
 
     override fun onCreateViewHolder(
@@ -30,11 +31,11 @@ class AlbumAdapter (val albums: ArrayList<Song>) : RecyclerView.Adapter<AlbumAda
     }
 
     interface OnItemClickListener {
-        fun onItemClick(album: Song)
+        fun onItemClick(album: Album)
     }
 
     interface OnPlayButtonClickListener {
-        fun onPlayButtonClick(album: Song)
+        fun onPlayButtonClick(album: Album)
     }
 
     lateinit var itemClickListener: OnItemClickListener

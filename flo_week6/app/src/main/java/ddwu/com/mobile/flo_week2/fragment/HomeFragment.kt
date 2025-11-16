@@ -9,22 +9,18 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.viewpager2.widget.ViewPager2
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
-import ddwu.com.mobile.flo_week2.MainActivity
+import ddwu.com.mobile.flo_week2.activity.MainActivity
 import ddwu.com.mobile.flo_week2.adapter.BannerVPAdapter
 import ddwu.com.mobile.flo_week2.R
 import ddwu.com.mobile.flo_week2.adapter.AlbumAdapter
-import ddwu.com.mobile.flo_week2.data.AlbumDto
-import ddwu.com.mobile.flo_week2.data.AlbumDao
 import ddwu.com.mobile.flo_week2.data.Entity.Album
-import ddwu.com.mobile.flo_week2.data.Entity.Song
 import ddwu.com.mobile.flo_week2.databinding.FragmentHomeBinding
-import ddwu.com.mobile.flo_week2.fragment.banner.BannerFragment
-import java.util.Timer
-import kotlin.concurrent.scheduleAtFixedRate
 class HomeFragment : Fragment() {
-    private val timer = Timer()
     private val handler = Handler(Looper.getMainLooper())
     lateinit var homeBinding: FragmentHomeBinding
     lateinit var bannerAdapter: BannerVPAdapter
@@ -32,7 +28,7 @@ class HomeFragment : Fragment() {
     // Firebase
     private lateinit var uid: String
     private lateinit var database: FirebaseDatabase
-    private lateinit var albums: ArrayList<Song>
+    private var slideRunnable: Runnable? = null
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -64,33 +60,39 @@ class HomeFragment : Fragment() {
         startAutoSlide(bannerAdapter)
 
         // Album RecyclerView 설정
-        uid = "riKIA0JW6tXsLTC05pUgXzpX9NU2"
         database = FirebaseDatabase.getInstance()
-        val userRef = database.getReference("users").child(uid)
-        val albumsRef = userRef.child("songList")
-        albumsRef.addValueEventListener(object : com.google.firebase.database.ValueEventListener {
-            override fun onDataChange(snapshot: com.google.firebase.database.DataSnapshot) {
-                val albums = ArrayList<Song>()
-                for (albumSnapshot in snapshot.children) {
-                    albumSnapshot.getValue(Song::class.java)?.let {
-                        albums.add(it)
+        val albumsRef = database.getReference("albums")
+
+        albumsRef.addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                if(!isAdded)
+                    return
+                android.util.Log.d("HomeFragment_Debug", "onDataChange 호출됨! DB 스냅샷 존재 여부: ${snapshot.exists()}")
+                android.util.Log.d("HomeFragment_Debug", "가져온 자식 노드 개수: ${snapshot.childrenCount} 개")
+
+                val albums = ArrayList<Album>()
+                for(albumSnapshot in snapshot.children){
+                    albumSnapshot.getValue(Album::class.java)?.let { album ->
+                        album.key = albumSnapshot.key
+                        albums.add(album)
                     }
                 }
 
-                // 어댑터 생성 및 RecyclerView에 연결
+                android.util.Log.d("HomeFragment_Debug", "ArrayList에 담긴 앨범 개수: ${albums.size} 개")
+
                 val adapter = AlbumAdapter(albums)
                 val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
-
                 homeBinding.homeRecyclerView.layoutManager = layoutManager
                 homeBinding.homeRecyclerView.adapter = adapter
 
-                // 클릭 리스너 설정
-                adapter.setOnItemClickListener(object : AlbumAdapter.OnItemClickListener {
-                    override fun onItemClick(album: Song) {
-                        val bundle = Bundle().apply {
-                            putSerializable("album", album)
-                        }
+                android.util.Log.d("HomeFragment_Debug", "Adapter에 설정된 아이템 개수: ${adapter.itemCount} 개")
 
+
+                adapter.setOnItemClickListener(object : AlbumAdapter.OnItemClickListener {
+                    override fun onItemClick(album: Album) {
+                        val bundle = Bundle().apply{
+                            putString("album_key", album.key)
+                        }
                         val albumFragment = AlbumFragment().apply {
                             arguments = bundle
                         }
@@ -103,15 +105,14 @@ class HomeFragment : Fragment() {
                 })
 
                 adapter.setOnPlayButtonClickListener(object : AlbumAdapter.OnPlayButtonClickListener {
-                    override fun onPlayButtonClick(album: Song) {
+                    override fun onPlayButtonClick(album: Album) {
                         (requireActivity() as MainActivity).onPlayButtonClicked(album)
                     }
                 })
             }
 
-            override fun onCancelled(error: com.google.firebase.database.DatabaseError) {
-                // 데이터 로딩 실패 시 처리 (예: 로그 출력)
-                android.util.Log.w("HomeFragment", "Failed to read albums.", error.toException())
+            override fun onCancelled(error: DatabaseError) {
+                android.util.Log.e("HomeFragment", "Firebase DB 로딩 실패: ${error.message}")
             }
         })
 
@@ -135,10 +136,10 @@ class HomeFragment : Fragment() {
                 }
             }
     }
-    /*
+
     override fun onPause() {
         super.onPause()
-        timer.cancel() // 타이머 중지
+        stopAutoSlide()
     }
 
     override fun onResume() {
@@ -147,23 +148,24 @@ class HomeFragment : Fragment() {
     }
 
     override fun onDestroyView() {
-        timer.cancel()
+        stopAutoSlide()
         super.onDestroyView()
     }
 
-
-     */
     private fun startAutoSlide(adapter: BannerVPAdapter) {
-        timer.scheduleAtFixedRate(3000, 3000){
-            handler.post{
-                val nextItem = homeBinding.homeViewPager.currentItem + 1
-                if(nextItem < adapter.itemCount){
-                    homeBinding.homeViewPager.currentItem = nextItem
-                }
-                else{
-                    homeBinding.homeViewPager.currentItem = 0
-                }
+        stopAutoSlide()
+        slideRunnable = object : Runnable {
+            override fun run() {
+                val nextItem = (homeBinding.homeViewPager.currentItem + 1) % bannerAdapter.itemCount
+                homeBinding.homeViewPager.currentItem = nextItem
+                handler.postDelayed(this, 3000) // 3초마다 반복
             }
+        }
+        handler.postDelayed(slideRunnable!!, 3000)
+    }
+
+    private fun stopAutoSlide() {
+        slideRunnable?.let { handler.removeCallbacks(it)
         }
     }
 }
