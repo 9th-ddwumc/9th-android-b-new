@@ -1,4 +1,4 @@
-package ddwu.com.mobile.flo_week2.data
+package ddwu.com.mobile.flo_week2.data.init
 
 import ddwu.com.mobile.flo_week2.R
 

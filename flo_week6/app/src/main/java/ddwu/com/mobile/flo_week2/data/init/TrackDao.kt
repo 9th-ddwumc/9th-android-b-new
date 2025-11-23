@@ -1,6 +1,4 @@
-package ddwu.com.mobile.flo_week2.data
-
-import ddwu.com.mobile.flo_week2.R
+package ddwu.com.mobile.flo_week2.data.init
 
 class TrackDao {
     val tracks = ArrayList<TrackDto>()

@@ -4,9 +4,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import ddwu.com.mobile.flo_week2.R
 import ddwu.com.mobile.flo_week2.data.Entity.Song
-import ddwu.com.mobile.flo_week2.data.SavedSongDto
 import ddwu.com.mobile.flo_week2.databinding.ListSavedSongBinding
 
 class SavedSongAdapter(val savedSongs: ArrayList<Song>) :

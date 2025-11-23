@@ -3,7 +3,7 @@ package ddwu.com.mobile.flo_week2.adapter
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import ddwu.com.mobile.flo_week2.data.TrackDto
+import ddwu.com.mobile.flo_week2.data.init.TrackDto
 import ddwu.com.mobile.flo_week2.databinding.ListTrackBinding
 
 class TrackAdapter(val tracks: ArrayList<TrackDto>) : RecyclerView.Adapter<TrackAdapter.TrackViewHolder>() {

@@ -12,10 +12,8 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.ValueEventListener
 import com.google.firebase.database.database
-import ddwu.com.mobile.flo_week2.R
 import ddwu.com.mobile.flo_week2.adapter.TrackAdapter
-import ddwu.com.mobile.flo_week2.data.TrackDao
-import ddwu.com.mobile.flo_week2.data.TrackDto
+import ddwu.com.mobile.flo_week2.data.init.TrackDto
 import ddwu.com.mobile.flo_week2.databinding.FragmentSongBinding
 class SongFragment : Fragment() {
     lateinit var binding: FragmentSongBinding

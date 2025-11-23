@@ -13,8 +13,16 @@ import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.database.FirebaseDatabase
 import ddwu.com.mobile.flo_week2.R
+import ddwu.com.mobile.flo_week2.data.dto.ApiResponse
+import ddwu.com.mobile.flo_week2.data.dto.LoginData
+import ddwu.com.mobile.flo_week2.data.dto.LoginRequest
+import ddwu.com.mobile.flo_week2.data.dto.User
 import ddwu.com.mobile.flo_week2.databinding.ActivityLoginBinding
-
+import ddwu.com.mobile.flo_week2.network.NetworkManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class LoginActivity : AppCompatActivity() {
     lateinit var binding: ActivityLoginBinding
@@ -48,8 +56,38 @@ class LoginActivity : AppCompatActivity() {
                 .signInWithEmailAndPassword(email, password)
                 .addOnSuccessListener {
                     val intent = Intent(this, MainActivity::class.java)
-                    startActivity(intent)
-                    finish()
+
+                    CoroutineScope(Dispatchers.IO).launch {
+                        try {
+                            val response: ApiResponse<User> =
+                                NetworkManager.userService.loginUser(LoginRequest(email, password))
+                            withContext(Dispatchers.Main) {
+                                if (response.status == "true" && response.data != null) {
+                                    val user = response.data
+                                    Toast.makeText(
+                                        this@LoginActivity,
+                                        "환영합니다 ${user.name}님!",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                    Log.d("Auth", "로그인 성공: ${user.email}, accessToken: ${user.accessToken}")
+                                    startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+                                    finish()
+                                } else {
+                                    withContext(Dispatchers.Main) {
+                                        Toast.makeText(
+                                            this@LoginActivity,
+                                            "서버 요청 실패",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                        Log.e("Auth", "서버 요청 실패")
+                                    }
+                                }
+                            }
+                        } catch (e: Exception) {
+                            Log.e("Auth", "서버 요청 실패")
+                        }
+
+                    }
                 }
                 .addOnFailureListener { exception ->
                     Log.d("Auth", "로그인 실패: ${exception.message}")
