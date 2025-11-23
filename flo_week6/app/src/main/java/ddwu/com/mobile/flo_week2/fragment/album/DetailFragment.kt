@@ -5,7 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import ddwu.com.mobile.flo_week2.data.AlbumDto
+import ddwu.com.mobile.flo_week2.data.init.AlbumDto
 import ddwu.com.mobile.flo_week2.databinding.FragmentDetailBinding
 class DetailFragment : Fragment() {
     lateinit var binding: FragmentDetailBinding

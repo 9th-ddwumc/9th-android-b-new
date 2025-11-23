@@ -9,7 +9,12 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
 import ddwu.com.mobile.flo_week2.R
+import ddwu.com.mobile.flo_week2.data.dto.SignupRequest
 import ddwu.com.mobile.flo_week2.databinding.ActivitySignUpBinding
+import ddwu.com.mobile.flo_week2.network.NetworkManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class SignUpActivity : AppCompatActivity() {
     lateinit var binding: ActivitySignUpBinding
@@ -29,6 +34,7 @@ class SignUpActivity : AppCompatActivity() {
             val email = (binding.signUpIdEt.text.toString() + "@" + binding.signUpDirectInputEt.text.toString()).trim()
             val password = binding.signUpPasswordEt.text.toString().trim()
             val passwordCheck = binding.signUpPasswordCheckEt.text.toString().trim()
+            val name = binding.signUpNameEt.text.toString()
 
             if(!password.equals(passwordCheck)){
                 Toast.makeText(this, "비밀번호가 일치하지 않습니다.", Toast.LENGTH_SHORT).show()
@@ -38,7 +44,28 @@ class SignUpActivity : AppCompatActivity() {
                     .createUserWithEmailAndPassword(email, password)
                     .addOnSuccessListener { authResult ->
                         Log.d("Auth", "회원가입 성공: ${authResult.user?.email}")
-                        Toast.makeText(this, "회원가입에 성공했습니다. 로그인해주세요.", Toast.LENGTH_SHORT).show()
+
+                        CoroutineScope(Dispatchers.Main).launch {
+                            try {
+                                val response = NetworkManager.userService.createUser(SignupRequest(email, password, name))
+                                runOnUiThread {
+                                    if (response.status == "true" && response.data != null) {
+                                        Toast.makeText(
+                                            this@SignUpActivity,
+                                            "회원가입에 성공했습니다. 로그인해주세요.",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    } else {
+                                        Log.e("Auth", "회원가입 실패: ${response.message}")
+                                    }
+                                }
+                            } catch(e: Exception){
+                                runOnUiThread {
+                                    Log.e("Auth", "서버 요청 실패")
+                                }
+                            }
+                        }
+
                         finish()
                     }
                     .addOnFailureListener { exception ->
@@ -53,8 +80,6 @@ class SignUpActivity : AppCompatActivity() {
                         Toast.makeText(this, errorMessage, Toast.LENGTH_LONG).show()
                     }
             }
-
-
         }
     }
 }

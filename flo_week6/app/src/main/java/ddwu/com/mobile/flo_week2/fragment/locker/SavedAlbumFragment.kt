@@ -49,7 +49,7 @@ class SavedAlbumFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        savedAlbumsAdapter = SavedAlbumsAdapter(likedAlbums) // 어댑터 이름 확인!
+        savedAlbumsAdapter = SavedAlbumsAdapter(likedAlbums)
         binding.savedAlbumRecyclerView.adapter = savedAlbumsAdapter
         binding.savedAlbumRecyclerView.layoutManager = LinearLayoutManager(requireContext())
 
@@ -64,7 +64,7 @@ class SavedAlbumFragment : Fragment() {
         likedKeysListener = object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 val likedAlbumKeys = snapshot.children.mapNotNull { it.key }
-                Log.d("SavedAlbumFragment", "가져온 키 목록: $likedAlbumKeys") // 로그로 확인
+                Log.d("SavedAlbumFragment", "가져온 키 목록: $likedAlbumKeys")
                 fetchAlbumDetails(likedAlbumKeys)
             }
 

@@ -2,7 +2,7 @@ package ddwu.com.mobile.flo_week2.data.Entity
 
 
 import com.google.firebase.database.Exclude
-import ddwu.com.mobile.flo_week2.data.TrackDto
+import ddwu.com.mobile.flo_week2.data.init.TrackDto
 import java.io.Serializable
 
 data class Album (
