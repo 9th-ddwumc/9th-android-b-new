@@ -48,10 +48,13 @@ class MainActivity : AppCompatActivity() {
         database = FirebaseDatabase.getInstance()
         inputDummyAlbums()
 
+        val userId = intent.getStringExtra("USER_ID")
         val currentUser = FirebaseAuth.getInstance().currentUser
-        isLogin = currentUser != null
+
+        isLogin = currentUser != null || userId != null
+
         if (isLogin) {
-            uid = currentUser!!.uid
+            uid = userId ?: currentUser!!.uid
             userRef = database.getReference("users").child(uid)
             songsRef = userRef.child("songList")
             nowPlayingRef = userRef.child("nowPlaying")
@@ -69,13 +72,14 @@ class MainActivity : AppCompatActivity() {
             initClickListener()
         }
 
-
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
+        val keyHash = com.kakao.sdk.common.util.Utility.getKeyHash(this)
+        Log.d("KeyHash", keyHash)
         // 네비게이션
         binding.mainBnv.setOnItemSelectedListener { item ->
             when (item.itemId){
