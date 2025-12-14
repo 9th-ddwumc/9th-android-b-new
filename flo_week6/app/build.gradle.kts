@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -8,6 +10,9 @@ plugins {
 android {
     namespace = "ddwu.com.mobile.flo_week2"
     compileSdk = 36
+    buildFeatures {
+        buildConfig = true
+    }
 
     defaultConfig {
         applicationId = "ddwu.com.mobile.flo_week2"
@@ -17,8 +22,14 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
 
+        val properties = Properties()
+        properties.load(project.rootProject.file("local.properties").inputStream())
+        val kakaoNativeAppKey = properties.getProperty("NATIVE_APP_KEY")
+
+        buildConfigField("String", "NATIVE_APP_KEY", "\"$kakaoNativeAppKey\"")
+        manifestPlaceholders["NATIVE_APP_KEY"] = kakaoNativeAppKey
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -98,4 +109,7 @@ dependencies {
     // Glide
     //implementation("com.github.bumptech.glide:glide:4.16")
     //annotationProcessor("com.github.bumptech.glide:compiler:4.16")
+
+    // 카카오 sdk 의존성
+    implementation("com.kakao.sdk:v2-user:2.20.1")
 }

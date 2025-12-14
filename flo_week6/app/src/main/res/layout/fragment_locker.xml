@@ -35,6 +35,16 @@
             android:textColor="#3F3FFD"
             android:textStyle="bold" />
 
+        <TextView
+            android:id="@+id/btn_logout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:text="로그아웃"
+            android:textColor="#3F3FFD"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
     </LinearLayout>
 
     <androidx.viewpager2.widget.ViewPager2
